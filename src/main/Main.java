@@ -1,7 +1,9 @@
 package main;
 
 import model.Book;
+import model.Student;
 import service.BookService;
+import service.StudentService;
 
 public class Main {
     public static void main(String[] args) {
@@ -31,5 +33,40 @@ public class Main {
         "Programming",
         "97899999000000"
 );
+
+
+            StudentService studentService = new StudentService();
+            Student student1 = new Student(
+        1,
+        "Prem Gosavi",
+        "prem@gmail.com",
+        "9876543210",
+        "BCA",
+        5,
+        2
+);
+
+Student student2 = new Student(
+        2,
+        "Rahul Patel",
+        "rahul@gmail.com",
+        "9876500000",
+        "BCA",
+        5,
+        0
+);
+
+    studentService.addStudent(student1);
+studentService.addStudent(student2);
+
+studentService.displayAllStudents();
+
+studentService.searchStudentById(1);
+
+studentService.displayStudentsWithBooks();
+
+studentService.displayStudentsWithoutBooks();
+
+studentService.countStudents();
     }
 }
