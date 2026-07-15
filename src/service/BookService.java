@@ -1,0 +1,72 @@
+package service;
+import java.util.*;
+import model.Book;
+public class BookService {
+    private ArrayList<Book> books;
+
+    public BookService(){
+        books = new ArrayList<>();
+    }
+
+    public void addBook(Book book){
+        books.add(book);
+        System.out.println("Book Added Successfully..");
+    }
+
+    public void displayAllBook(){
+
+        if(books.isEmpty()){
+            System.out.println("No Books Available..");
+            return;
+        }
+
+        System.out.println("\n========== BOOK LIST ==========");
+
+    for (Book book : books) {
+        System.out.println(book);
+    }
+
+    System.out.println("===============================\n");
+    }
+
+    public Book searchBookById(int bookId){
+        for(Book book : books){
+            if(book.getBookId() == bookId){
+                return book;
+            }
+        }
+        return null;
+    }
+
+    public void deletBookById(int bookId){
+        Book book = searchBookById(bookId);
+
+        if(book !=null){
+            books.remove(book);
+            System.out.println("Book Deleted Successfully...");
+        }else{
+            System.out.println("Book Not Found..");
+        }
+    }
+
+    public void updateBook(int bookId, String newBookName, String newAuthor, String newCategory,  String newIsbn){
+        Book book = searchBookById(bookId);
+
+        if(book != null){
+              System.out.println("\n========== BOOK BEFORE UPDATE ==========");
+              System.out.println(book);
+
+        book.setBookName(newBookName);
+        book.setAuthor(newAuthor);
+        book.setCategory(newCategory);
+        book.setIsbn(newIsbn);
+
+        System.out.println("\nBook Updated Successfully!");
+
+        System.out.println("\n========== BOOK AFTER UPDATE ==========");
+        System.out.println(book);
+        }else{
+            System.out.println("Book Not Found..");
+        }
+    }
+}
