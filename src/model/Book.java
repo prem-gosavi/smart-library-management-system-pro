@@ -2,9 +2,8 @@ package model;
 
 public class Book {
 
-  
     // Attributes
-    
+
     private int bookId;
     private String bookName;
     private String author;
@@ -17,7 +16,7 @@ public class Book {
     }
 
     public Book(int bookId, String bookName, String author,
-                String category, String isbn) {
+            String category, String isbn) {
 
         this.bookId = bookId;
         this.bookName = bookName;

@@ -2,7 +2,7 @@ package model;
 
 public class Student {
 
-   // Attributes
+    // Attributes
 
     private int studentId;
     private String studentName;
@@ -13,18 +13,18 @@ public class Student {
     private int booksIssued;
 
     // Constructors
-  
+
     public Student() {
 
     }
 
     public Student(int studentId,
-                   String studentName,
-                   String email,
-                   String phoneNumber,
-                   String course,
-                   int semester,
-                   int booksIssued) {
+            String studentName,
+            String email,
+            String phoneNumber,
+            String course,
+            int semester,
+            int booksIssued) {
 
         this.studentId = studentId;
         this.studentName = studentName;

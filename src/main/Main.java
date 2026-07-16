@@ -1,72 +1,161 @@
 package main;
 
+import java.util.Scanner;
+
 import model.Book;
-import model.Student;
-import service.BookService;
-import service.StudentService;
+import service.LibraryService;
 
 public class Main {
+
     public static void main(String[] args) {
-        BookService bookService = new BookService();
-       Book book1 = new Book(101,
-                "Java Programming",
-                "James Gosling",
-                "Programming",
-                "9781234567890");
-               bookService.addBook(book1);
-               bookService.displayAllBook();
 
-            //    Book foundBook = bookService.searchBookById(101);
-            //     if(foundBook != null){
-            //         System.out.println(foundBook    );
-            //     }else{
-            //         System.out.println("Book Not Found");
-            //     }
+        Scanner sc = new Scanner(System.in);
 
-        //     bookService.deletBookById(101);
-        //    bookService.displayAllBook();
-             
-          bookService.updateBook(
-        101,
-        "Java Programming Complete Guide",
-        "James bond",
-        "Programming",
-        "97899999000000"
-);
+        LibraryService libraryService = new LibraryService();
 
+        int choice;
 
-            StudentService studentService = new StudentService();
-            Student student1 = new Student(
-        1,
-        "Prem Gosavi",
-        "prem@gmail.com",
-        "9876543210",
-        "BCA",
-        5,
-        2
-);
+        do {
 
-Student student2 = new Student(
-        2,
-        "Rahul Patel",
-        "rahul@gmail.com",
-        "9876500000",
-        "BCA",
-        5,
-        0
-);
+            System.out.println("\n======================================");
+            System.out.println(" SMART LIBRARY MANAGEMENT SYSTEM");
+            System.out.println("======================================");
+            System.out.println("1. Book Management");
+            System.out.println("2. Student Management");
+            System.out.println("3. Issue Book");
+            System.out.println("4. Return Book");
+            System.out.println("5. Reports");
+            System.out.println("0. Exit");
+            System.out.print("Enter Choice : ");
 
-    studentService.addStudent(student1);
-studentService.addStudent(student2);
+            choice = sc.nextInt();
 
-studentService.displayAllStudents();
+            switch (choice) {
 
-studentService.searchStudentById(1);
+                case 1:
 
-studentService.displayStudentsWithBooks();
+                    int bookChoice;
 
-studentService.displayStudentsWithoutBooks();
+                    do {
 
-studentService.countStudents();
+                        System.out.println("\n========== BOOK MANAGEMENT ==========");
+                        System.out.println("1. Add Book");
+                        System.out.println("2. Display Books");
+                        System.out.println("3. Search Book");
+                        System.out.println("4. Update Book");
+                        System.out.println("5. Delete Book");
+                        System.out.println("0. Back");
+
+                        System.out.print("Enter Choice : ");
+
+                        bookChoice = sc.nextInt();
+
+                        switch (bookChoice) {
+
+                            case 1:
+                                System.out.print("Enter Book ID: ");
+                                int id = sc.nextInt();
+                                sc.nextLine();
+
+                                System.out.print("Enter Book Name: ");
+                                String name = sc.nextLine();
+
+                                System.out.print("Enter Author: ");
+                                String author = sc.nextLine();
+
+                                System.out.print("Enter Category: ");
+                                String category = sc.nextLine();
+
+                                System.out.print("Enter ISBN: ");
+                                String isbn = sc.nextLine();
+
+                                Book book = new Book(id, name, author, category, isbn);
+
+                                libraryService.addBook(book);
+                                break;
+
+                            case 2:
+                                libraryService.displayAllBooks();
+                                break;
+
+                            case 3:
+
+                                System.out.print("Enter Book ID to Search: ");
+                                int searchId = sc.nextInt();
+
+                                libraryService.searchBook(searchId);
+
+                                break;
+
+                            case 4:
+
+                                System.out.print("Enter Book ID: ");
+                                int updateId = sc.nextInt();
+                                sc.nextLine();
+
+                                System.out.print("Enter New Book Name: ");
+                                String newName = sc.nextLine();
+
+                                System.out.print("Enter New Author: ");
+                                String newAuthor = sc.nextLine();
+
+                                System.out.print("Enter New Category: ");
+                                String newCategory = sc.nextLine();
+
+                                System.out.print("Enter New ISBN: ");
+                                String newIsbn = sc.nextLine();
+
+                                libraryService.updateBook(updateId, newName, newAuthor, newCategory, newIsbn);
+
+                                break;
+
+                            case 5:
+
+                                System.out.print("Enter Book ID to Delete: ");
+                                int deleteId = sc.nextInt();
+
+                                libraryService.deleteBook(deleteId);
+
+                                break;
+
+                            case 0:
+                                break;
+
+                            default:
+                                System.out.println("Invalid Choice!");
+
+                        }
+
+                    } while (bookChoice != 0);
+
+                    break;
+
+                case 2:
+                    System.out.println("Student Management Selected");
+                    break;
+
+                case 3:
+                    System.out.println("Issue Book Selected");
+                    break;
+
+                case 4:
+                    System.out.println("Return Book Selected");
+                    break;
+
+                case 5:
+                    System.out.println("Reports Selected");
+                    break;
+
+                case 0:
+                    System.out.println("Thank You!");
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice!");
+            }
+
+        } while (choice != 0);
+
+        sc.close();
     }
 }
