@@ -71,4 +71,11 @@ public class BookService {
             System.out.println("Book Not Found..");
         }
     }
+
+    public void countBooks() {
+
+        System.out.println("Total Books : " + books.size());
+
+    }
+
 }

@@ -1,6 +1,7 @@
 package service;
 
 import model.Book;
+import model.IssueRecord;
 import model.Student;
 
 public class LibraryService {
@@ -114,6 +115,56 @@ public class LibraryService {
 
     public void addStudent(Student student) {
         studentService.addStudent(student);
+    }
+
+    // issue Book
+    public void issueBook(int bookId, int studentId) {
+
+        Book book = bookService.searchBookById(bookId);
+        Student student = studentService.searchStudentById(studentId);
+
+        if (book == null) {
+            System.out.println("Book Not Found!");
+            return;
+        }
+
+        if (student == null) {
+            System.out.println("Student Not Found!");
+            return;
+        }
+
+        IssueRecord alreadyIssued = issueService.searchIssueByBookId(bookId);
+
+        if (alreadyIssued != null && !alreadyIssued.isReturned()) {
+            System.out.println("Book is already issued!");
+            return;
+        }
+
+        IssueRecord issue = new IssueRecord(
+                issueService.getNextIssueId(),
+                book,
+                student,
+                "15-07-2026",
+                "22-07-2026",
+                "",
+                false);
+
+        issueService.issueBook(issue);
+
+    }
+
+    public void returnBook(int bookId) {
+
+        issueService.returnBook(bookId);
+
+    }
+
+    public void displayIssuedBooks() {
+        issueService.displayAllIssuedBooks();
+    }
+
+    public void countBooks() {
+        bookService.countBooks();
     }
 
 }
