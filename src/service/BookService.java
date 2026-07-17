@@ -15,6 +15,7 @@ public class BookService {
         System.out.println("Book Added Successfully..");
     }
 
+    // Display All Books
     public void displayAllBooks() {
 
         if (books.isEmpty()) {
@@ -31,6 +32,7 @@ public class BookService {
         System.out.println("===============================\n");
     }
 
+    // Search Book By ID
     public Book searchBookById(int bookId) {
         for (Book book : books) {
             if (book.getBookId() == bookId) {
@@ -40,6 +42,7 @@ public class BookService {
         return null;
     }
 
+    // Delte Book By ID
     public void deleteBookById(int bookId) {
         Book book = searchBookById(bookId);
 
@@ -51,6 +54,7 @@ public class BookService {
         }
     }
 
+    // Update
     public void updateBook(int bookId, String newBookName, String newAuthor, String newCategory, String newIsbn) {
         Book book = searchBookById(bookId);
 
@@ -72,6 +76,7 @@ public class BookService {
         }
     }
 
+    // Count
     public void countBooks() {
 
         System.out.println("Total Books : " + books.size());

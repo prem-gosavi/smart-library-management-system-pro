@@ -1,5 +1,7 @@
 package model;
 
+import java.time.LocalDate;
+
 public class IssueRecord {
 
     // Attributes
@@ -7,10 +9,11 @@ public class IssueRecord {
     private int issueId;
     private Book book;
     private Student student;
-    private String issueDate;
-    private String dueDate;
-    private String returnDate;
+    private LocalDate issueDate;
+    private LocalDate dueDate;
+    private LocalDate returnDate;
     private boolean returned;
+    private double fine;
 
     public IssueRecord() {
 
@@ -19,10 +22,11 @@ public class IssueRecord {
     public IssueRecord(int issueId,
             Book book,
             Student student,
-            String issueDate,
-            String dueDate,
-            String returnDate,
-            boolean returned) {
+            LocalDate issuDate,
+            LocalDate duDate,
+            LocalDate retuDate,
+            boolean returned,
+            double fine) {
 
         this.issueId = issueId;
         this.book = book;
@@ -31,6 +35,7 @@ public class IssueRecord {
         this.dueDate = dueDate;
         this.returnDate = returnDate;
         this.returned = returned;
+        this.fine = fine;
     }
 
     // Getters & Setters
@@ -58,27 +63,27 @@ public class IssueRecord {
         this.student = student;
     }
 
-    public String getIssueDate() {
+    public LocalDate getIssueDate() {
         return issueDate;
     }
 
-    public void setIssueDate(String issueDate) {
+    public void setIssueDate(LocalDate issueDate) {
         this.issueDate = issueDate;
     }
 
-    public String getDueDate() {
+    public LocalDate getDueDate() {
         return dueDate;
     }
 
-    public void setDueDate(String dueDate) {
+    public void setDueDate(LocalDate dueDate) {
         this.dueDate = dueDate;
     }
 
-    public String getReturnDate() {
+    public LocalDate getReturnDate() {
         return returnDate;
     }
 
-    public void setReturnDate(String returnDate) {
+    public void setReturnDate(LocalDate returnDate) {
         this.returnDate = returnDate;
     }
 
@@ -88,6 +93,14 @@ public class IssueRecord {
 
     public void setReturned(boolean returned) {
         this.returned = returned;
+    }
+
+    public double getFine() {
+        return fine;
+    }
+
+    public void setFine(double fine) {
+        this.fine = fine;
     }
 
     @Override

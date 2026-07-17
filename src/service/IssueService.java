@@ -3,6 +3,8 @@ package service;
 import java.util.ArrayList;
 import model.IssueRecord;
 import model.Student;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;;
 
 public class IssueService {
     private ArrayList<IssueRecord> issueRecords;
@@ -13,10 +15,20 @@ public class IssueService {
     }
 
     public void issueBook(IssueRecord issueRecord) {
+
+        // Automatic Dates
+        issueRecord.setIssueDate(LocalDate.now());
+        issueRecord.setDueDate(LocalDate.now().plusDays(7));
+
         issueRecords.add(issueRecord);
+
         Student student = issueRecord.getStudent();
+
         student.setBooksIssued(student.getBooksIssued() + 1);
+
         System.out.println("Book Issued Successfully!");
+        System.out.println("Issue Date : " + issueRecord.getIssueDate());
+        System.out.println("Due Date   : " + issueRecord.getDueDate());
 
     }
 
@@ -66,12 +78,29 @@ public class IssueService {
         }
 
         issue.setReturned(true);
-        issue.setReturnDate("18-07-2026");
+
+        // Automatic Return Date
+        issue.setReturnDate(LocalDate.now());
 
         Student student = issue.getStudent();
         student.setBooksIssued(student.getBooksIssued() - 1);
 
+        // Fine Calculation
+        long latesDays = ChronoUnit.DAYS.between(issue.getDueDate(), issue.getReturnDate());
+
+        if (latesDays > 0) {
+            issue.setFine(latesDays * 10);
+        } else {
+            issue.setFine(0);
+        }
+
+        System.out.println("\n========== RETURN DETAILS ==========");
         System.out.println("Book Returned Successfully!");
+        System.out.println("Issue Date  : " + issue.getIssueDate());
+        System.out.println("Due Date    : " + issue.getDueDate());
+        System.out.println("Return Date : " + issue.getReturnDate());
+        System.out.println("Late Days   : " + (latesDays > 0 ? latesDays : 0));
+        System.out.println("Fine        : ₹" + issue.getFine());
 
     }
 

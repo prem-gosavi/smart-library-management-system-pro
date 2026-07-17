@@ -14,7 +14,6 @@ public class LibraryService {
         bookService = new BookService();
         studentService = new StudentService();
         issueService = new IssueService();
-        studentService = new StudentService();
 
     }
 
@@ -144,10 +143,11 @@ public class LibraryService {
                 issueService.getNextIssueId(),
                 book,
                 student,
-                "15-07-2026",
-                "22-07-2026",
-                "",
-                false);
+                null,
+                null,
+                null,
+                false,
+                0);
 
         issueService.issueBook(issue);
 

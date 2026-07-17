@@ -1,7 +1,6 @@
 package main;
 
 import java.util.Scanner;
-
 import model.Book;
 import model.Student;
 import service.LibraryService;
@@ -34,13 +33,13 @@ public class Main {
             choice = sc.nextInt();
 
             switch (choice) {
+
                 // Book Management ****
                 case 1:
 
                     int bookChoice;
 
                     do {
-
                         System.out.println("\n========== BOOK MANAGEMENT ==========");
                         System.out.println("1. Add Book");
                         System.out.println("2. Display Books");
@@ -79,13 +78,10 @@ public class Main {
 
                             case 3:
                                 int searchId = InputHelper.readInt(sc, "Enter Book ID : ");
-
                                 libraryService.searchBook(searchId);
-
                                 break;
 
                             case 4:
-
                                 int updateId = InputHelper.readInt(sc, "Enter Book ID : ");
 
                                 System.out.print("Enter New Book Name: ");
@@ -101,14 +97,11 @@ public class Main {
                                 String newIsbn = sc.nextLine();
 
                                 libraryService.updateBook(updateId, newName, newAuthor, newCategory, newIsbn);
-
                                 break;
 
                             case 5:
-
                                 int deleteId = InputHelper.readInt(sc, "Enter Book ID : ");
                                 libraryService.deleteBook(deleteId);
-
                                 break;
 
                             case 0:
@@ -122,7 +115,8 @@ public class Main {
                     } while (bookChoice != 0);
 
                     break;
-                // Student Management *****
+
+                // Student Management ****
                 case 2:
                     int studentChoice;
 
@@ -170,9 +164,7 @@ public class Main {
 
                             case 3:
                                 int searchStudent = InputHelper.readInt(sc, "Enter Student ID: ");
-
                                 libraryService.searchStudent(searchStudent);
-
                                 break;
 
                             case 4:
@@ -231,16 +223,13 @@ public class Main {
                 // Issue Book ****
                 case 3:
                     int issueBookId = InputHelper.readInt(sc, "Enter Book ID: ");
-
                     int issueStudentId = InputHelper.readInt(sc, "Enter Student ID: ");
-
                     libraryService.issueBook(issueBookId, issueStudentId);
                     break;
 
                 // Return Book ***
                 case 4:
                     int returnBookId = InputHelper.readInt(sc, "Enter Book ID: ");
-
                     libraryService.returnBook(returnBookId);
                     break;
 
@@ -249,6 +238,7 @@ public class Main {
 
                     break;
 
+                // Report ****
                 case 6:
 
                     int reportChoice;
