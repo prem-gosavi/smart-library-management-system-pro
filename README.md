@@ -198,7 +198,51 @@ During this project I learned:
 
 # 📸 Screenshots
 
-Screenshots will be added soon.
+## 🏠 Main Menu
+
+![Main Menu](screenshots/01-main-menu.png)
+
+---
+
+## 📖 Book Management
+
+![Book Management](screenshots/02-book-management.png)
+
+---
+
+## 👨‍🎓 Student Management
+
+![Student Management](screenshots/03-student-management.png)
+
+---
+
+## 📚 Issue Book
+
+![Issue Book](screenshots/04-issue-book.png)
+
+---
+
+## 🔄 Return Book
+
+![Return Book](screenshots/05-return-book.png)
+
+---
+
+## 📊 Reports
+
+![Reports](screenshots/06-reports.png)
+
+---
+
+## 🔍 Trie Search
+
+![Trie Search](screenshots/07-trie-search.png)
+
+---
+
+## 🌳 BST Sorted Books
+
+![BST Sorted Books](screenshots/08-sorted-books.png)
 
 ---
 
