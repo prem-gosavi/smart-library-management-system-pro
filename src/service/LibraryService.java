@@ -92,6 +92,16 @@ public class LibraryService {
 
     }
 
+    // Search BooksByPrefix using Trie
+    public void searchBooksByPrefix(String prefix) {
+        bookService.searchByPrefix(prefix);
+    }
+
+    // Display All Books in sorted order using BST
+    public void displayBooksSorted() {
+        bookService.displayBooksSorted();
+    }
+
     public void updateBook(int id,
             String name,
             String author,

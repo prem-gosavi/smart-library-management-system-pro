@@ -46,6 +46,8 @@ public class Main {
                         System.out.println("3. Search Book");
                         System.out.println("4. Update Book");
                         System.out.println("5. Delete Book");
+                        System.out.println("6. Display Books (Sorted)");
+                        System.out.println("7. Search Book By Name");
                         System.out.println("0. Back");
 
                         bookChoice = InputHelper.readInt(sc, "Enter Choice : ");
@@ -102,6 +104,18 @@ public class Main {
                             case 5:
                                 int deleteId = InputHelper.readInt(sc, "Enter Book ID : ");
                                 libraryService.deleteBook(deleteId);
+                                break;
+
+                            case 6:
+                                libraryService.displayBooksSorted();
+                                break;
+
+                            case 7:
+                                sc.nextLine();
+                                System.out.println("Enter Book Name Prefix: ");
+                                String prefix = sc.nextLine();
+
+                                libraryService.searchBooksByPrefix(prefix);
                                 break;
 
                             case 0:

@@ -1,74 +1,129 @@
 # 📚 Smart Library Management System (Java)
 
-A console-based **Library Management System** developed in **Java** using Object-Oriented Programming (OOP) concepts. This project helps manage books, students, book issuing, returns, reports, and fine calculation through a menu-driven interface.
+A professional **console-based Library Management System** developed in **Java** using **Object-Oriented Programming (OOP)** principles and optimized with **Data Structures**.
+
+This project simulates a real-world library where books, students, book issuing, returns, reports, automatic fine calculation, and optimized searching are managed through a menu-driven interface.
 
 ---
 
-## 🚀 Version
+# 🚀 Version
 
-**Current Version:** v1.0
+**Current Version:** **v2.0**
 
-> 🔄 Version 2.0 is under development and will include advanced Data Structures such as HashMap, BST, and Trie for optimized searching and performance.
+✅ Stable Release
 
 ---
 
 # ✨ Features
 
-### 📖 Book Management
+## 📖 Book Management
 
-* Add Book
-* Display All Books
-* Search Book by ID
-* Update Book Details
-* Delete Book
+- Add Book
+- Display All Books
+- Search Book by ID
+- Search Book by Name Prefix (Trie)
+- Update Book Details
+- Delete Book
+- Display Books in Sorted Order (BST / TreeMap)
 
-### 👨‍🎓 Student Management
+---
 
-* Add Student
-* Display All Students
-* Search Student by ID
-* Update Student Details
-* Delete Student
+## 👨‍🎓 Student Management
 
-### 📚 Book Issue System
+- Add Student
+- Display All Students
+- Search Student by ID
+- Update Student Details
+- Delete Student
+- Display Students With Books
+- Display Students Without Books
+- Count Total Students
 
-* Issue Book to Student
-* Prevent duplicate book issue
-* Automatic Issue Date
-* Automatic Due Date
+---
 
-### 🔄 Return Book System
+## 📚 Book Issue System
 
-* Return Issued Book
-* Automatic Return Date
-* Late Return Detection
-* Automatic Fine Calculation
+- Issue Book to Student
+- Prevent Duplicate Book Issue
+- Automatic Issue Date
+- Automatic Due Date (7 Days)
 
-### 📊 Reports
+---
 
-* Total Books
-* Total Students
-* Total Issued Books
-* Students With Issued Books
-* Students Without Issued Books
+## 🔄 Return Book System
 
-### ✅ Input Validation
+- Return Issued Book
+- Automatic Return Date
+- Automatic Fine Calculation
+- Late Return Detection
 
-* Prevents invalid numeric input
-* User-friendly error messages
-* Safe menu navigation
+---
+
+## 📊 Reports
+
+- Total Books
+- Total Students
+- Total Issued Books
+- Students With Issued Books
+- Students Without Issued Books
+
+---
+
+## ✅ Input Validation
+
+- Prevents Invalid Numeric Input
+- User-Friendly Error Messages
+- Safe Menu Navigation
+
+---
+
+# ⚙️ Data Structure Optimizations
+
+### ✅ ArrayList
+
+Used for storing Books, Students, and Issue Records.
+
+### ✅ HashMap
+
+Provides **fast searching** of Books and Students using their IDs.
+
+### ✅ TreeMap (BST)
+
+Maintains Books in **sorted order** for efficient display.
+
+### ✅ Trie
+
+Provides **Book Name Prefix Search**.
+
+Example:
+
+```
+Input :
+
+Ja
+
+Output :
+
+Java Programming
+Java Complete Reference
+Java Basics
+```
 
 ---
 
 # 🛠️ Technologies Used
 
-* Java
-* Object-Oriented Programming (OOP)
-* ArrayList
-* LocalDate API
-* Scanner
-* Git
-* GitHub
+- Java
+- Object-Oriented Programming (OOP)
+- Java Collections Framework
+- ArrayList
+- HashMap
+- TreeMap (BST)
+- Trie
+- LocalDate API
+- Scanner
+- Git
+- GitHub
 
 ---
 
@@ -78,22 +133,27 @@ A console-based **Library Management System** developed in **Java** using Object
 SmartLibraryManagement/
 │
 ├── src/
-│   ├── main/
-│   │      Main.java
-│   │
-│   ├── model/
-│   │      Book.java
-│   │      Student.java
-│   │      IssueRecord.java
-│   │
-│   ├── service/
-│   │      BookService.java
-│   │      StudentService.java
-│   │      IssueService.java
-│   │      LibraryService.java
-│   │
-│   └── utils/
-│          InputHelper.java
+│
+├── main/
+│      Main.java
+│
+├── model/
+│      Book.java
+│      Student.java
+│      IssueRecord.java
+│
+├── service/
+│      BookService.java
+│      StudentService.java
+│      IssueService.java
+│      LibraryService.java
+│
+├── trie/
+│      Trie.java
+│      TrieNode.java
+│
+├── utils/
+│      InputHelper.java
 │
 ├── README.md
 └── .gitignore
@@ -104,26 +164,52 @@ SmartLibraryManagement/
 # ▶️ How to Run
 
 1. Clone the repository.
-2. Open the project in VS Code or any Java IDE.
+
+```bash
+git clone <repository-url>
+```
+
+2. Open the project in VS Code (or any Java IDE).
+
 3. Compile the project.
+
 4. Run `Main.java`.
-5. Use the menu to manage books, students, issue/return books, and generate reports.
+
+5. Use the menu to manage Books, Students, Issue/Return Books, and Reports.
+
+---
+
+# 🎯 Learning Outcomes
+
+During this project I learned:
+
+- Object-Oriented Programming (OOP)
+- Java Collections Framework
+- CRUD Operations
+- Layered Architecture
+- Input Validation
+- HashMap Optimization
+- BST (TreeMap)
+- Trie Data Structure
+- Date Handling using LocalDate
+- Real-world Java Project Structure
 
 ---
 
 # 📸 Screenshots
 
-Screenshots will be added in the next update.
+Screenshots will be added soon.
 
 ---
 
-# 🔮 Upcoming Features (Version 2.0)
+# 🔮 Possible Future Enhancements
 
-* HashMap-based Fast Search
-* Binary Search Tree (BST)
-* Trie-based Prefix Search
-* Performance Optimization
-* Enhanced Reporting
+- Spring Boot REST API
+- MySQL Database Integration
+- React Frontend
+- Authentication & Login System
+- Admin Dashboard
+- PDF Report Generation
 
 ---
 
@@ -131,12 +217,16 @@ Screenshots will be added in the next update.
 
 **Prem Gosavi**
 
-BCA Student | Java Developer | Learning Data Structures & Full Stack Development
+🎓 BCA Student
+
+💻 Java Developer
+
+🌱 Currently Learning Full Stack Development & Data Structures
 
 ---
 
 # ⭐ Project Status
 
-✅ Version 1.0 Completed
+✅ Project Completed
 
-🚀 Version 2.0 In Progress
+📌 Stable Release : v2.0
